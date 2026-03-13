@@ -14,45 +14,37 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* --- 1. المتغيرات (ضمان التناسق) --- */
+        /* --- 1. المتغيرات --- */
         :root {
-            --primary: #27ae60;       /* أخضر */
+            --primary: #27ae60;
             --primary-dark: #1e8449;
-            --accent: #f1c40f;        /* ذهبي */
+            --accent: #f1c40f;
             --text-main: #2c3e50;
-            --text-light: #7f8c8d;
             --bg-body: #f8f9fa;
             --white: #ffffff;
-            
-            --radius: 16px;          /* زوايا موحدة */
+            --radius: 16px;
             --shadow: 0 10px 30px rgba(0,0,0,0.08);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         /* --- 2. التنسيقات الأساسية --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
         body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
-        
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
         img { max-width: 100%; display: block; }
-        
-        .container {
-            width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px;
-        }
+        .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-        /* --- 3. الأزرار (موحدة الأبعاد) --- */
+        /* --- 3. الأزرار --- */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
             padding: 14px 30px; border-radius: 50px; font-weight: 800; font-size: 1rem;
-            border: none; cursor: pointer; transition: var(--transition); text-align: center;
-            height: 50px; /* ارتفاع ثابت للتناسق */
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: none; cursor: pointer; transition: 0.3s; text-align: center;
+            height: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
         .btn:active { transform: scale(0.97); }
         .btn-primary { background: var(--primary); color: white; width: 100%; }
-        .btn-primary:hover { background: var(--primary-dark); box-shadow: 0 6px 15px rgba(39, 174, 96, 0.3); }
+        .btn-primary:hover { background: var(--primary-dark); }
         .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); width: 100%; }
         .btn-secondary:hover { background: var(--primary); color: white; }
 
@@ -75,42 +67,44 @@
             margin-bottom: 20px; color: var(--text-main);
         }
         .hero h1 span { color: var(--primary); }
-        .hero p {
-            font-size: 1.2rem; color: var(--text-light); max-width: 700px;
-            margin: 0 auto 30px; line-height: 1.8;
-        }
+        .hero p { font-size: 1.2rem; color: #7f8c8d; max-width: 700px; margin: 0 auto 30px; }
 
-        /* --- 6. معرض الصور (3 صور فقط) --- */
+        /* --- 6. معرض الصور (مهم للموبايل) --- */
         .gallery { padding: 60px 0; }
         .gallery-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); /* 3 أعمدة متساوية */
+            display: grid; 
             gap: 20px;
         }
         .gallery-item {
-            background: white; border-radius: var(--radius); overflow: hidden;
-            box-shadow: var(--shadow); height: 300px; position: relative;
+            background: #e0e0e0; /* لون رمادي يظهر في حال عدم وجود الصورة */
+            border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); 
+            height: 300px; /* ارتفاع ثابت */
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
         }
         .gallery-item img {
             width: 100%; height: 100%; object-fit: cover;
             transition: transform 0.5s ease;
+            position: absolute; top: 0; left: 0;
+            z-index: 2;
         }
         .gallery-item:hover img { transform: scale(1.05); }
         .overlay {
             position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
             background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
             display: flex; align-items: flex-end; justify-content: center; padding-bottom: 15px;
+            z-index: 3;
         }
         .overlay h3 { color: white; font-size: 1.1rem; font-weight: 700; }
 
         /* --- 7. الأسعار --- */
         .pricing { padding: 80px 0; background: white; }
-        .pricing-grid {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 25px;
-        }
+        .pricing-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
         .price-card {
             background: white; border: 1px solid #eee; border-radius: var(--radius);
             padding: 30px 20px; width: 100%; max-width: 320px;
-            text-align: center; box-shadow: var(--shadow); transition: var(--transition);
+            text-align: center; box-shadow: var(--shadow);
             display: flex; flex-direction: column; justify-content: space-between;
         }
         .price-card.popular {
@@ -129,16 +123,11 @@
             margin: 0 auto; padding: 35px; border-radius: var(--radius);
             box-shadow: 0 20px 50px rgba(0,0,0,0.3);
         }
-        /* شارات الميزات */
-        .features-row {
-            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
+        .features-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
         .feat-tag {
             background: #e8f5e9; color: var(--primary-dark); padding: 8px 12px;
             border-radius: 8px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px;
         }
-
         .form-group { margin-bottom: 15px; }
         .form-label { display: block; margin-bottom: 5px; font-weight: 700; font-size: 0.9rem; }
         .form-input {
@@ -147,51 +136,28 @@
         }
         .form-input:focus { border-color: var(--primary); background: white; outline: none; }
 
-        /* --- تأثير الإضاءة المتحرك للعنوان --- */
+        /* --- تأثير الإضاءة --- */
         .glowing-title {
-            font-size: 1.8rem;
-            font-weight: 900;
-            text-align: center;
-            margin-bottom: 15px;
-            /* تدرج لوني يتحرك */
-            background: linear-gradient(
-                45deg,
-                var(--primary) 0%,
-                var(--accent) 50%,
-                var(--primary) 100%
-            );
-            background-size: 200% auto;
-            color: transparent; /* يخفي اللون الأصلي للنص ليظهر التدرج */
-            -webkit-background-clip: text;
-            background-clip: text;
-            animation: textShine 3s linear infinite; /* سرعة الحركة */
+            font-size: 1.8rem; font-weight: 900; text-align: center; margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+            background-size: 200% auto; color: transparent; -webkit-background-clip: text;
+            background-clip: text; animation: textShine 3s linear infinite;
         }
-
-        @keyframes textShine {
-            to {
-                background-position: 200% center;
-            }
-        }
+        @keyframes textShine { to { background-position: 200% center; } }
 
         /* --- 9. الفوتر --- */
         footer { background: #1a252f; color: #bdc3c7; padding: 30px 0; text-align: center; font-size: 0.9rem; }
 
         /* --- 10. المودال والأنيميشن --- */
-        .modal {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-            z-index: 2000; align-items: center; justify-content: center; padding: 20px;
-        }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
         .modal-content {
             background: white; width: 100%; max-width: 450px; padding: 30px;
             border-radius: var(--radius); position: relative; animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-align: center;
         }
         .close-modal { position: absolute; left: 15px; top: 15px; cursor: pointer; font-size: 1.5rem; color: #999; }
-
         .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
         .reveal.active { opacity: 1; transform: translateY(0); }
-
-        /* زر الأدمن */
         .admin-btn {
             position: fixed; bottom: 20px; left: 20px; width: 45px; height: 45px;
             background: #2c3e50; color: white; border-radius: 50%;
@@ -199,15 +165,22 @@
             cursor: pointer; z-index: 999; opacity: 0.5; transition: 0.3s;
         }
         .admin-btn:hover { opacity: 1; transform: rotate(90deg); background: var(--primary); }
-
         @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-        /* --- الموبايل --- */
+        /* --- 11. إعدادات الموبايل (الأهم) --- */
         @media (max-width: 768px) {
-            .gallery-grid { grid-template-columns: 1fr; } /* صورة واحدة تحت الأخرى */
+            /* إجبار عرض صورة واحدة كبيرة في الصف */
+            .gallery-grid { grid-template-columns: 1fr !important; }
+            /* زيادة ارتفاع الصورة على الموبايل */
+            .gallery-item { height: 350px !important; }
+            .hero h1 { font-size: 2rem; }
             .pricing-grid { flex-direction: column; align-items: center; }
             .price-card.popular { transform: none; width: 100%; }
-            .hero h1 { font-size: 2rem; }
+        }
+
+        /* إعدادات التابلت والكمبيوتر */
+        @media (min-width: 769px) {
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
         }
     </style>
 </head>
@@ -236,16 +209,17 @@
     <!-- Gallery (3 Images Only) -->
     <section class="gallery container">
         <div class="gallery-grid">
+            <!-- تم استخدام onerror لتجربة الامتدادات المختلفة -->
             <div class="gallery-item reveal delay-100">
-                <img src="1.jpg.jpeg" alt="صورة 1" onerror="this.src='https://placehold.co/400x300/f0f0f0/999?text=Image+1'">
+                <img src="1.jpg.jpeg" alt="صورة 1" onerror="this.src='1.jpg'">
                 <div class="overlay"><h3>تركيبة قوية</h3></div>
             </div>
             <div class="gallery-item reveal delay-200">
-                <img src="2.jpg.jpeg" alt="صورة 2" onerror="this.src='https://placehold.co/400x300/f0f0f0/999?text=Image+2'">
+                <img src="2.jpg.jpeg" alt="صورة 2" onerror="this.src='2.jpg'">
                 <div class="overlay"><h3>نتائج مضمونة</h3></div>
             </div>
             <div class="gallery-item reveal delay-300">
-                <img src="3.jpg.jpeg" alt="صورة 3" onerror="this.src='https://placehold.co/400x300/f0f0f0/999?text=Image+3'">
+                <img src="3.jpg.jpeg" alt="صورة 3" onerror="this.src='3.jpg'">
                 <div class="overlay"><h3>طاقة وحيوية</h3></div>
             </div>
         </div>
@@ -256,7 +230,6 @@
         <div class="container">
             <h2 style="text-align: center; margin-bottom: 40px; font-weight: 800;">العروض الحصرية</h2>
             <div class="pricing-grid">
-                <!-- عرض 1 -->
                 <div class="price-card reveal">
                     <h3>عبوة واحدة</h3>
                     <div class="price-val">20 <span style="font-size: 1rem; color: #777;">د.أ</span></div>
@@ -266,7 +239,6 @@
                     </ul>
                     <button class="btn btn-secondary" onclick="selectOffer('عبوة واحدة - 20 د.أ')">طلب العرض</button>
                 </div>
-                <!-- عرض 2 -->
                 <div class="price-card popular reveal delay-100">
                     <h3>عبوتين</h3>
                     <div class="price-val">35 <span style="font-size: 1rem; color: #777;">د.أ</span></div>
@@ -277,7 +249,6 @@
                     </ul>
                     <button class="btn btn-primary" onclick="selectOffer('عبوتين - 35 د.أ')">طلب العرض</button>
                 </div>
-                <!-- عرض 3 -->
                 <div class="price-card reveal delay-200">
                     <h3>ثلاث عبوات</h3>
                     <div class="price-val">50 <span style="font-size: 1rem; color: #777;">د.أ</span></div>
@@ -296,16 +267,12 @@
     <section id="order" class="order-section">
         <div class="container">
             <div class="form-box reveal">
-                <!-- تم تعديل السطر التالي لإضافة تأثير الإضاءة -->
                 <h2 class="glowing-title">سجل طلبك الآن</h2>
-                
-                <!-- الميزات المضافة -->
                 <div class="features-row">
                     <span class="feat-tag"><i class="fas fa-wallet"></i> الدفع عند الاستلام</span>
                     <span class="feat-tag"><i class="fas fa-undo"></i> ضمان ١٤ يوم</span>
                     <span class="feat-tag"><i class="fas fa-shield-alt"></i> توصيل سري</span>
                 </div>
-
                 <form id="vitolizeForm" onsubmit="handleOrder(event)">
                     <div class="form-group">
                         <label class="form-label">الاسم الكامل</label>
@@ -345,7 +312,7 @@
         </div>
     </footer>
 
-    <!-- Success Modal (رسالة النجاح المطلوبة) -->
+    <!-- Success Modal -->
     <div id="successModal" class="modal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('successModal')">&times;</span>
@@ -413,17 +380,13 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
             btn.disabled = true;
 
-            // جلب البيانات
             const name = document.getElementById('name').value;
             const address = document.getElementById('address').value;
             const phone = document.getElementById('phone').value;
             const whatsapp = document.getElementById('whatsapp').value;
             const offer = document.getElementById('offer').value;
-
-            // استخراج السعر من النص (مثال: "عبوة واحدة - 20 د.أ" -> "20 د.أ")
             const price = offer.split(' - ')[1] || 'غير محدد';
 
-            // صياغة الرسالة بالشكل المطلوب
             const msg = `
 💯 طلب جديد (VITOLIZE)
 
@@ -442,10 +405,10 @@
                 });
                 if((await res.json()).ok) {
                     document.getElementById('vitolizeForm').reset();
-                    document.getElementById('successModal').style.display = 'flex'; // Show Success Modal
+                    document.getElementById('successModal').style.display = 'flex';
                     if(typeof fbq !== 'undefined') fbq('track', 'Purchase');
                 } else throw new Error();
-            } catch { alert('حدث خطأ'); }
+            } catch { alert('حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً'); }
             finally { btn.innerHTML = old; btn.disabled = false; }
         }
 
